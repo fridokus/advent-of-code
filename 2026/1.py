@@ -11,5 +11,6 @@ d = defaultdict(int)
 for line in lines:
     d[int(line)] += 1
 
-top_3 = heapq.nlargest(3, d, key=d.get)
-print(reduce(lambda a, b: a*b, top_3))
+for f in (heapq.nlargest, heapq.nsmallest):
+    n3 = f(3, d, key=d.get)
+    print(reduce(lambda a, b: a*b, n3))
