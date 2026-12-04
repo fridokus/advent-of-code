@@ -26,5 +26,14 @@ def res(barcodes):
     return r
 
 print(res(barcodes))
-barcodes = [''.join(barcodes)]
-print(res(barcodes))
+barcode = ''.join(barcodes)
+
+for r2 in range(1, len(barcode)):
+    for i in range(r2):
+        s = {barcode[j] for j in range(r2+i, len(barcode), r2)}
+        if (len(s) == 2 and '?' in s) or len(s) == 1:
+            continue
+        break
+    else: break
+
+print(r2)
