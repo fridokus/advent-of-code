@@ -12,5 +12,10 @@ def apply(state : list, button : str):
         return [button[-1] if x == button[0] else x for x in state]
     if button == 'oct':
         return list(oct(int(''.join(state)))[2:])
+    if button == 'bksp':
+        return state[:-1]
+    if len(state) == 1 and state[0] == '0':
+        return [button]
+    return state + [button]
 
 
